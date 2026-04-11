@@ -1,0 +1,57 @@
+.seccion-razones {
+    padding: 80px 20px;
+    background-color: #fff0f3;
+    text-align: center;
+}
+
+.razones-header {
+    margin-bottom: 50px;
+}
+
+.razones-header p {
+    color: #8c1c13;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* Contenedor de las burbujas */
+.reasons-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Estilo de cada burbuja (Razón) */
+.reason-item {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #d90429, #ef233c);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 10px rgba(217, 4, 41, 0.2);
+    user-select: none;
+}
+
+.reason-item:hover {
+    transform: scale(1.3) rotate(10deg);
+    background: #590d22;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Efecto cuando ya se hizo clic */
+.reason-item.clicked {
+    background: #ffb3c1;
+    color: #d90429;
+    transform: scale(0.9);
+}

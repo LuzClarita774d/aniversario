@@ -1,0 +1,131 @@
+/* --- SECCIÓN DE LA CARTA ANIMADA --- */
+.seccion-carta {
+    height: 100vh; /* Ocupa toda la pantalla */
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    background-color: #fce1e4; /* Rosa muy suave de fondo */
+    overflow: hidden; /* Evita scrolls raros durante la animación */
+}
+
+/* El sobre contenedor (mismo tamaño que tus imágenes) */
+.envelope-main {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Tamaño máximo para tablets/PC */
+    height: 100%;
+    max-height: 700px;
+}
+
+/* Configuración base para todas las capas */
+.layer {
+    position: absolute;
+    width: 100%;
+    object-fit: contain; /* Mantiene la proporción de la imagen */
+    opacity: 0; /* Empiezan invisibles */
+    transform: translateY(30px) scale(0.95); /* Efecto de "entrar" */
+    animation: stackEffect 1s ease-out forwards; /* La animación */
+}
+
+/* --- ORDEN Y TIEMPO DE CADA CAPA (CASCADA) --- */
+
+/* 1. La base rasgada (0.5s delay) */
+.l1-base {
+    z-index: 1;
+    height: 100%;
+    animation-delay: 0.5s;
+}
+
+/* 2. El papel crema (1.2s delay) */
+.l2-paper {
+    z-index: 2;
+    height: 90%; /* Un poco más pequeña que la base */
+    top: 5%; /* Centrada verticalmente respecto a la base */
+    animation-delay: 1.2s;
+}
+
+/* 3. La cinta (2s delay - Centrada arriba) */
+.l3-tape {
+    z-index: 4;
+    width: 150px; /* Ancho fijo para la cinta */
+    top: 15px; /* Cerca del borde superior */
+    left: 50%; /* Centrado horizontal */
+    transform: translateX(-50%); /* Ajuste fino de centrado */
+    animation: tapeEffect 1s ease-out forwards; /* Animación especial */
+    animation-delay: 2s;
+}
+
+/* 4. El Corazón Chico (2.8s delay - Mejorado tierno) */
+.l4-heart-chico {
+    z-index: 3;
+    width: 60px; /* Tamaño pequeño y tierno */
+    bottom: 80px; /* Abajo, cerca de la firma */
+    right: 80px; /* A la derecha */
+    transform: rotate(-10deg); /* Un poco de giro tierno */
+    animation: heartPop 1s ease-out forwards; /* Animación especial de aparición */
+    animation-delay: 2.8s;
+}
+
+/* 5. El Texto (3.5s delay - Centrado Total) */
+.l5-text-container {
+    z-index: 5;
+    height: 80%; /* Ocupa casi todo el papel crema */
+    top: 10%; /* Un poco más abajo que la cinta */
+    display: flex;
+    justify-content: center; /* Centrado horizontal del texto */
+    align-items: center; /* Centrado vertical del texto */
+    padding: 20px 60px; /* Márgenes para el texto */
+    animation: fadeIn 1.5s forwards 3.5s; /* Animación de aparición suave */
+}
+
+/* Estilos de tipografía dentro de la carta */
+.letter-content {
+    text-align: center; /* Centrado de las líneas de texto */
+    width: 100%;
+}
+
+.l5-text-container h3 {
+    font-family: 'Playfair Display', serif;
+    color: #d90429; /* Rojo de enamorados */
+    font-size: 2.5rem;
+    margin: 0 0 20px 0;
+}
+
+.letter-body {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.7; /* Espaciado entre líneas para legibilidad */
+    color: #590d22; /* Color de texto suave */
+    font-weight: 500;
+}
+
+.firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    margin-top: 40px;
+    color: #a4031f; /* Rojo más oscuro */
+}
+
+/* --- ANIMACIONES CSS (KEYFRAMES) --- */
+
+/* Efecto de apilado (Base y Papel) */
+@keyframes stackEffect {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Efecto especial para la cinta */
+@keyframes tapeEffect {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Efecto especial para el corazón chico (Pop) */
+@keyframes heartPop {
+    from { opacity: 0; transform: scale(0) rotate(-10deg); }
+    to { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+
+/* Aparición suave (Texto) */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

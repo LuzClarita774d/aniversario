@@ -1,0 +1,90 @@
+/* Contenedor Principal */
+.section-portada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ffb3c1, #fff0f3);
+    padding: 20px;
+}
+
+.portada-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Diseño del Collage (Corazón) */
+.heart-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 10px;
+    max-width: 550px;
+}
+
+.pic-cell {
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pic-cell img {
+    width: 100%;
+    height: 120px;
+    display: block;
+    object-fit: cover;
+}
+
+/* Posiciones para formar el corazón */
+.p1_1 { grid-column: 2 / 3; grid-row: 1; }
+.p1_2 { grid-column: 4 / 5; grid-row: 1; }
+.p2_1 { grid-column: 1 / 2; grid-row: 2; }
+.p2_2.central { grid-column: 2 / 5; grid-row: 2; z-index: 2; }
+.p2_2.central img { height: 260px; }
+.p2_3 { grid-column: 5 / 6; grid-row: 2; }
+.p3_1 { grid-column: 2 / 3; grid-row: 3; }
+.p3_2 { grid-column: 4 / 5; grid-row: 3; }
+
+.pic-cell:hover {
+    transform: scale(1.1) rotate(3deg);
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Estilo del Contador */
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: #d90429;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: -2px;
+}
+
+.timer-labels {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    font-weight: 700;
+    color: #590d22;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    margin-top: -10px;
+}
+
+.main-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #d90429;
+    margin: 20px 0 0 0;
+}
+
+.portada-phrase {
+    font-style: italic;
+    color: #8c1c13;
+    opacity: 0.8;
+}
